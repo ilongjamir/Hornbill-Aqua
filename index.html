@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hornbill Aqua | Pure Spring Water from Nagaland</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1B4332;
+            --accent: #C9A84C;
+            --water-blue: #A8D5E2;
+            --bg-color: #F8F5F0;
+            --text-dark: #1A1A1A;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #b5953e;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(201, 168, 76, 0.3);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            border-color: #fff;
+            color: #fff;
+        }
+
+        .btn-ghost:hover {
+            background-color: #fff;
+            color: var(--primary);
+        }
+
+        /* Navbar */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 24px 0;
+        }
+
+        #navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 16px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            transition: var(--transition);
+        }
+
+        #navbar.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .logo svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+            opacity: 0.9;
+        }
+
+        #navbar.scrolled .nav-links a {
+            color: var(--text-dark);
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--accent) !important;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #fff;
+        }
+
+        #navbar.scrolled .hamburger {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, #0c2d20 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(168, 213, 226, 0.1) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: floatUp infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: #fff;
+            padding-top: 60px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            margin-bottom: 24px;
+            font-style: italic;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            margin-bottom: 48px;
+            color: var(--water-blue);
+            font-weight: 400;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.4s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            color: #fff;
+            animation: bounce 2s infinite;
+        }
+
+        .illustration-glass {
+            position: absolute;
+            bottom: -50px;
+            right: 10%;
+            z-index: 2;
+            width: 300px;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-30px) translateX(-50%); }
+            60% { transform: translateY(-15px) translateX(-50%); }
+        }
+
+        /* Animations for Scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Trust Bar */
+        #trust {
+            background-color: #fff;
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 4;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .trust-item svg {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .trust-number {
+            font-size: 36px;
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .trust-label {
+            color: #666;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Our Story Section */
+        #story {
+            background-color: var(--primary);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 32px;
+            color: var(--accent);
+        }
+
+        .story-content p {
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .story-visual {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .story-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(201, 168, 76, 0.1), transparent);
+            border-radius: 20px;
+        }
+
+        /* Features */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            border-top: 4px solid transparent;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-top-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 24px;
+            background: var(--bg-color);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* Products Section */
+        #products {
+            background-color: rgba(168, 213, 226, 0.1);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .product-card.popular {
+            transform: scale(1.05);
+            border: 2px solid var(--accent);
+            box-shadow: 0 20px 50px rgba(27, 67, 50, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .product-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-img {
+            height: 200px;
+            margin-bottom: 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-img svg {
+            height: 100%;
+            width: auto;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+        }
+
+        .product-size {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 16px;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 24px;
+            min-height: 42px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        /* Sustainability */
+        #sustainability {
+            background-color: var(--primary);
+            color: #fff;
+            text-align: center;
+        }
+
+        #sustainability h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            color: var(--accent);
+            margin-bottom: 60px;
+        }
+
+        .pledge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .pledge-item {
+            padding: 20px;
+        }
+
+        .pledge-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .pledge-title {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            font-family: var(--font-heading);
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.5), transparent);
+            margin: 60px 0 0 0;
+            position: relative;
+        }
+        
+        .divider svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--primary);
+            padding: 0 20px;
+            width: 70px;
+            height: 30px;
+            fill: var(--accent);
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .test-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            text-align: left;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-info h4 {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: #fff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            padding-right: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .contact-info p {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-icon {
+            color: var(--accent);
+            margin-top: 5px;
+        }
+
+        .info-text h4 {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .info-text p {
+            margin-bottom: 0px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: var(--bg-color);
+            border-radius: 50%;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .contact-form {
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 15px;
+            background: #fff;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+        }
+
+        textarea.form-control {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 18px;
+            font-size: 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background: #b5953e;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: var(--accent);
+        }
+        
+        .footer-logo svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--accent);
+        }
+
+        .footer-tagline {
+            color: var(--water-blue);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            color: rgba(255,255,255,0.8);
+            transition: var(--transition);
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        .made-in {
+            display: block;
+            margin-top: 8px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .story-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .story-visual {
+                order: -1;
+                height: 400px;
+            }
+            .features-grid, .products-grid, .pledge-grid, .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .product-card.popular {
+                transform: none;
+            }
+            .product-card.popular:hover {
+                transform: translateY(-10px);
+            }
+            .trust-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            .nav-links, .nav-btn {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+                font-size: 24px;
+            }
+            .hero-title {
+                font-size: 3rem;
+            }
+            .hero-cta {
+                flex-direction: column;
+            }
+            .features-grid, .products-grid, .pledge-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-info {
+                padding-right: 0;
+            }
+            /* Basic mobile menu active state */
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .nav-links.active a {
+                color: var(--primary) !important;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SVG Definitions -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <path id="hornbill-shape" d="M25,5 C30,10 32,15 35,20 C40,15 45,18 45,18 C45,18 38,25 35,30 C32,35 25,40 20,40 C15,40 10,35 15,30 C12,25 15,20 20,15 C20,10 25,5 25,5 Z" />
+            <path id="leaf-shape" d="M12 2C12 2 4 6 4 12C4 18 12 22 12 22C12 22 20 18 20 12C20 6 12 2 12 2Z" />
+        </defs>
+    </svg>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 50 50">
+                    <use href="#hornbill-shape" />
+                </svg>
+                Hornbill Aqua
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#hero">Home</a>
+                <a href="#story">Our Water</a>
+                <a href="#features">Why Hornbill</a>
+                <a href="#products">Products</a>
+                <a href="#sustainability">Sustainability</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#contact" class="btn btn-primary nav-btn">Order Now</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="container relative">
+            <div class="hero-content">
+                <h1 class="hero-title">Born in the Hills.<br>Pure by Nature.</h1>
+                <p class="hero-subtitle">Hornbill Aqua — Natural Spring Water from the pristine highlands of Nagaland, Northeast India.</p>
+                <div class="hero-cta">
+                    <a href="#story" class="btn btn-primary">Discover Our Water</a>
+                    <a href="#video" class="btn btn-ghost">Watch Our Story</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Animated Scroll Indicator -->
+        <div class="scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Trust Stats -->
+    <section id="trust">
+        <div class="container fade-in-section">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <span style="font-size:32px">🏔️</span>
+                    <div class="trust-number" data-target="1200">0</div>
+                    <div class="trust-label">Source Altitude (m)</div>
+                </div>
+                <div class="trust-item">
+                    <span style="font-size:32px">💧</span>
+                    <div class="trust-number">7.4</div>
+                    <div class="trust-label">Balanced pH Level</div>
+                </div>
+                <div class="trust-item">
+                    <span style="font-size:32px">🌿</span>
+                    <div class="trust-number" data-target="100">0</div>
+                    <div class="trust-label">% Natural Minerals</div>
+                </div>
+                <div class="trust-item">
+                    <span style="font-size:32px">⭐</span>
+                    <div class="trust-number" data-target="10000">0</div>
+                    <div class="trust-label">Happy Customers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section id="story">
+        <div class="container fade-in-section">
+            <div class="story-grid">
+                <div class="story-content">
+                    <h2>From the Heart of Nagaland</h2>
+                    <p>Sourced from the deep, untouched aquifers of the Naga hills, our water begins its journey high above sea level. Here, nature operates at its own pace, providing the perfect conditions for water to naturally filter through ancient volcanic rock layers.</p>
+                    <p>This natural purification process enriches Hornbill Aqua with a unique balance of essential minerals—calcium, magnesium, and silica. We add absolutely nothing artificial.</p>
+                    <p>Bottled directly at the source, every drop retains its crisp, refreshing taste and life-giving vitality, bringing you the authentic essence of Northeast India's pristine highlands.</p>
+                    <br>
+                    <a href="#features" class="btn btn-ghost" style="border-color: var(--accent); color: var(--accent);">Our Quality Promise</a>
+                </div>
+                <div class="story-visual">
+                    <svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="fade-in-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Hornbill Aqua?</h2>
+                <p style="color: #666; max-width: 600px; margin: 0 auto;">Beyond hydration, we deliver a premium experience rooted in purity, quality, and community responsibility.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏔️</div>
+                    <h3>Highland Source</h3>
+                    <p>Sourced directly from protected natural springs situated at an altitude of 1,200m in Nagaland.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Natural Minerals</h3>
+                    <p>Inherently rich in essential minerals like calcium, magnesium & silica — completely untouched by chemicals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <h3>Lab Certified</h3>
+                    <p>Stringent quality control with every single batch rigorously tested for purity to ensure your safety.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Eco Packaged</h3>
+                    <p>Committed to sustainability with BPA-free, 100% recyclable bottles boasting a minimal carbon footprint.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">❄️</div>
+                    <h3>Crisp & Refreshing</h3>
+                    <p>A naturally balanced pH of 7.4 provides optimal hydration and an instantly recognizable, crisp taste.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🦅</div>
+                    <h3>Born Local</h3>
+                    <p>We are a proud Northeast brand, actively supporting Naga communities and boosting the local economy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+        <div class="container fade-in-section">
+            <div class="section-header">
+                <h2>Choose Your Size</h2>
+                <p style="color: #666; max-width: 600px; margin: 0 auto;">Whether you are climbing a mountain or hosting a dinner, we have the perfect pure water for you.</p>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <svg viewBox="0 0 100 200" fill="none" stroke="var(--water-blue)" stroke-width="4">
+                            <rect x="35" y="20" width="30" height="20" rx="4" fill="var(--primary)" stroke="none"/>
+                            <path d="M40 40 L30 60 L30 180 Q30 190 40 190 L60 190 Q70 190 70 180 L70 60 L60 40 Z" fill="rgba(168, 213, 226, 0.2)"/>
+                        </svg>
+                    </div>
+                    <div class="product-size">250ml</div>
+                    <h3 class="product-name">On-the-Go</h3>
+                    <p class="product-desc">Perfect size for travel, daily commutes, and quick hydration.</p>
+                    <div class="product-price">₹25</div>
+                    <button class="btn btn-ghost" style="border-color: var(--primary); color: var(--primary); width: 100%;">Add to Cart</button>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="product-img">
+                        <svg viewBox="0 0 120 240" fill="none" stroke="var(--water-blue)" stroke-width="4">
+                            <rect x="45" y="20" width="30" height="20" rx="4" fill="var(--primary)" stroke="none"/>
+                            <path d="M50 40 L35 70 L35 220 Q35 230 45 230 L75 230 Q85 230 85 220 L85 70 L70 40 Z" fill="rgba(168, 213, 226, 0.2)"/>
+                            <path d="M40 120 L80 120" stroke="var(--accent)" stroke-width="15" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <div class="product-size">1 Litre</div>
+                    <h3 class="product-name">For the Home</h3>
+                    <p class="product-desc">The standard choice for family dining and everyday vital use.</p>
+                    <div class="product-price">₹60</div>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <svg viewBox="0 0 160 200" fill="none" stroke="var(--water-blue)" stroke-width="4">
+                            <rect x="60" y="20" width="40" height="20" rx="4" fill="var(--primary)" stroke="none"/>
+                            <path d="M60 40 L30 80 L30 180 Q30 190 40 190 L120 190 Q130 190 130 180 L130 80 L100 40 Z" fill="rgba(168, 213, 226, 0.2)"/>
+                            <path d="M35 120 L125 120 M35 140 L125 140 M35 160 L125 160" stroke="#fff" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="product-size">20 Litre</div>
+                    <h3 class="product-name">Bulk / Dispenser</h3>
+                    <p class="product-desc">Economical and eco-friendly for offices, events, and large homes.</p>
+                    <div class="product-price">₹120</div>
+                    <button class="btn btn-ghost" style="border-color: var(--primary); color: var(--primary); width: 100%;">Order Refill</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability -->
+    <section id="sustainability" class="fade-in-section">
+        <div class="container">
+            <h2>We Protect What We Take From</h2>
+            <div class="pledge-grid">
+                <div class="pledge-item">
+                    <div class="pledge-icon">♻️</div>
+                    <h3 class="pledge-title">Recyclable Packaging</h3>
+                    <p>We utilize the highest grade, 100% recyclable materials to ensure zero waste reaches landfills.</p>
+                </div>
+                <div class="pledge-item">
+                    <div class="pledge-icon">🌳</div>
+                    <h3 class="pledge-title">Reforestation Program</h3>
+                    <p>For every 1,000 bottles sold, we pledge to plant a tree in the deforested regions of Nagaland.</p>
+                </div>
+                <div class="pledge-item">
+                    <div class="pledge-icon">💚</div>
+                    <h3 class="pledge-title">Community First</h3>
+                    <p>A percentage of all our proceeds goes directly to securing clean drinking water access for rural Naga villages.</p>
+                </div>
+            </div>
+            <div class="divider">
+                <svg viewBox="0 0 24 24">
+                    <use href="#leaf-shape" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="fade-in-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What People Are Saying</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="test-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Absolutely the best tasting water I have ever had. It has a smooth, crisp finish that you just don't get from standard filtered brands. Very proud to support a Naga local business!"</p>
+                    <div class="author">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg-color); display:flex; align-items:center; justify-content:center; font-weight:bold; color:var(--primary)">R</div>
+                        <div class="author-info">
+                            <h4>Rano K.</h4>
+                            <p>Dimapur, Nagaland</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"We switched our entire office supply to the 20L Hornbill Aqua dispensers. The quality is incredibly consistent, and the delivery service is always prompt and reliable."</p>
+                    <div class="author">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg-color); display:flex; align-items:center; justify-content:center; font-weight:bold; color:var(--primary)">S</div>
+                        <div class="author-info">
+                            <h4>Seyie T.</h4>
+                            <p>Kohima, Nagaland</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"I was amazed at the difference in taste. It's noticeably lighter and cleaner. I love that it's sourced ethically from the hills and bottled right at the source."</p>
+                    <div class="author">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg-color); display:flex; align-items:center; justify-content:center; font-weight:bold; color:var(--primary)">R</div>
+                        <div class="author-info">
+                            <h4>Rajesh M.</h4>
+                            <p>Guwahati, Assam</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Order -->
+    <section id="contact" class="fade-in-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Get Hornbill Aqua Delivered</h2>
+                    <p>Ready to experience the pure taste of Nagaland? Fill out the form to request a delivery or bulk wholesale quote, and our team will get back to you immediately.</p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <h4>Headquarters & Plant</h4>
+                            <p>7th Mile, Chumoukedima<br>Dimapur, Nagaland 797103</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-text">
+                            <h4>Phone Support</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-text">
+                            <h4>Email Us</h4>
+                            <p>hello@hornbillaqua.in</p>
+                        </div>
+                    </div>
+
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" aria-label="WhatsApp">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form onsubmit="event.preventDefault(); alert('Thank you! Your enquiry has been received.');">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email Address">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="City" required>
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" required style="color: #666;">
+                                <option value="" disabled selected>Select Product Interest</option>
+                                <option value="250ml">250ml - Event/Travel Size</option>
+                                <option value="1L">1 Litre - Standard Home Size</option>
+                                <option value="20L">20 Litre - Bulk/Dispenser</option>
+                                <option value="Assorted">Distributor/Wholesale Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Message or Delivery Address..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Send Enquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <svg viewBox="0 0 50 50">
+                    <use href="#hornbill-shape" />
+                </svg>
+                Hornbill Aqua
+            </div>
+            <p class="footer-tagline">Pure Spring Water. Pure Life.</p>
+            
+            <div class="footer-nav">
+                <a href="#hero">Home</a>
+                <a href="#story">Our Water</a>
+                <a href="#features">Why Hornbill</a>
+                <a href="#products">Products</a>
+                <a href="#sustainability">Sustainability</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="copyright">
+                &copy; 2025 Hornbill Aqua. All rights reserved.
+                <span class="made-in">Bottled at source in Nagaland, Northeast India 🇮🇳</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Particle Generation for Hero
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const size = Math.random() * 10 + 4;
+            const left = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = Math.random() * 10 + 10;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${left}%`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.animationDuration = `${duration}s`;
+            
+            particlesContainer.appendChild(particle);
+        }
+
+        // Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                navbar.style.backgroundColor = '#fff';
+                navbar.querySelectorAll('a').forEach(a => a.style.color = 'var(--primary)');
+                navbar.querySelector('.logo').style.color = 'var(--primary)';
+                hamburger.style.color = 'var(--primary)';
+            } else {
+                if (window.scrollY <= 50) {
+                    navbar.style.backgroundColor = 'transparent';
+                    navbar.querySelectorAll('.nav-links a').forEach(a => a.style.color = '#fff');
+                    navbar.querySelector('.logo').style.color = '#fff';
+                    hamburger.style.color = '#fff';
+                }
+            }
+        });
+
+        // Close menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Animations (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    
+                    // Counter Animation Trigger
+                    if (entry.target.querySelector('.trust-number')) {
+                        animateCounters(entry.target);
+                    }
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Counter Animation Logic
+        let countersAnimated = false;
+        function animateCounters(section) {
+            if (countersAnimated) return;
+            countersAnimated = true;
+            
+            const counters = section.querySelectorAll('div[data-target]');
+            const speed = 200; // lower is faster
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText.replace(/,/g, '');
+                    
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc).toLocaleString();
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target.toLocaleString() + (target > 100 ? '+' : '');
+                    }
+                };
+                updateCount();
+            });
+        }
+    </script>
+</body>
+</html>
